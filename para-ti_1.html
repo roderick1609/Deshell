@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Baloo+2:wght@500;600;700&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night-1:#2b0a06;
+    --night-2:#4a1408;
+    --gold:#ffb347;
+    --blush:#ff8c5a;
+    --cream:#fff5e8;
+    --lav:#e0a458;
+    --sky-1:#ffd8a8;
+    --sky-2:#fff3e0;
+    --pink:#ff6b3d;
+    --sun:#ffb347;
+    --ink:#6b2412;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;width:100%;overflow-x:hidden;}
+  body{font-family:'Poppins', sans-serif;-webkit-text-size-adjust:100%;}
+
+  .view{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    transition:opacity .6s ease, visibility .6s ease;
+  }
+  .view.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+
+  /* ---------- VISTA 1: MENSAJE ---------- */
+  #view-mensaje{
+    background:
+      radial-gradient(ellipse at 20% 15%, rgba(255,183,71,0.18), transparent 45%),
+      radial-gradient(ellipse at 80% 75%, rgba(255,110,60,0.18), transparent 50%),
+      linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 45%, #a8351a 75%, #d9701f 100%);
+    color:var(--cream);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:6vh 6vw;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .stars{position:absolute; inset:0; z-index:0; pointer-events:none;}
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background:var(--cream);
+    border-radius:50%;
+    opacity:.6;
+    animation:twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.15; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.6);}
+  }
+
+  .moon{
+    position:absolute;
+    top:10%; right:9%;
+    width:100px; height:100px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff3d6, #ffb347 55%, #d94f1e 100%);
+    box-shadow:0 0 70px 16px rgba(255,110,40,0.5);
+    z-index:0;
+    animation:breathe 6s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{ box-shadow:0 0 60px 10px rgba(255,140,40,0.4); }
+    50%{ box-shadow:0 0 90px 20px rgba(255,140,40,0.6); }
+  }
+
+  .card{
+    position:relative;
+    z-index:1;
+    max-width:640px;
+    width:100%;
+    text-align:center;
+  }
+
+  .eyebrow{
+    display:inline-block;
+    font-size:.8rem;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--lav);
+    margin-bottom:18px;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .1s;
+  }
+
+  h1{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size:clamp(3rem, 9vw, 5.2rem);
+    line-height:1;
+    margin:0 0 28px;
+    background:linear-gradient(90deg, var(--gold), var(--blush));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .25s;
+  }
+
+  p.msg{
+    font-weight:300;
+    font-size:clamp(1.02rem, 2.4vw, 1.2rem);
+    line-height:1.85;
+    color:#eef0ff;
+    margin:0 0 20px;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .4s;
+  }
+  p.msg:nth-of-type(2){ animation-delay:.55s; }
+  p.msg:nth-of-type(3){ animation-delay:.7s; }
+
+  .firma{
+    font-family:'Caveat', cursive;
+    font-size:1.7rem;
+    color:var(--blush);
+    margin-top:34px;
+    opacity:0;
+    animation:fadeUp .9s ease forwards .9s;
+  }
+
+  .btn{
+    margin-top:46px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 34px;
+    border-radius:999px;
+    border:1px solid rgba(255,140,40,0.5);
+    background:rgba(255,140,40,0.1);
+    color:var(--gold);
+    font-family:'Poppins', sans-serif;
+    font-size:1rem;
+    font-weight:500;
+    letter-spacing:.02em;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .25s ease, background .25s ease, box-shadow .25s ease;
+    opacity:0;
+    animation:fadeUp .9s ease forwards 1.05s;
+  }
+  .btn:hover{
+    background:rgba(255,140,40,0.22);
+    transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(255,140,40,0.25);
+  }
+  .btn:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  .btn svg{ transition:transform .25s ease; }
+  .btn:hover svg{ transform:translateX(4px); }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* ---------- VISTA 2: JUEGO ---------- */
+  #view-juego{
+    background:linear-gradient(180deg, #7a1f0d 0%, #c8451c 35%, #ff8c3d 65%, #ffd77a 100%);
+    color:var(--ink);
+  }
+
+  .sun{
+    position:absolute;
+    bottom:-40px; left:-60px;
+    width:260px; height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 40%, #fff3d6, #ffb347 55%, #c8451c 100%);
+    box-shadow:0 0 90px 26px rgba(255,120,40,0.5);
+    z-index:0;
+  }
+
+  .cloud{
+    position:absolute;
+    background:#fff0e0;
+    border-radius:50%;
+    opacity:.75;
+  }
+
+  .juego-header{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:26px 20px 6px;
+  }
+  .juego-header h2{
+    font-family:'Baloo 2', cursive;
+    font-weight:700;
+    font-size:clamp(1.6rem, 4vw, 2.4rem);
+    margin:0 0 6px;
+    color:#ffffff;
+  }
+  .juego-header p{
+    margin:0;
+    font-size:.95rem;
+    color:#8a4a2a;
+    font-weight:400;
+  }
+
+  .hud{
+    position:absolute;
+    top:20px; right:22px;
+    z-index:5;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(6px);
+    border-radius:16px;
+    padding:10px 18px;
+    font-family:'Baloo 2', cursive;
+    font-size:1.05rem;
+    color:#7a2410;
+    box-shadow:0 6px 20px rgba(120,50,20,0.15);
+  }
+
+  .back{
+    position:absolute;
+    top:20px; left:22px;
+    z-index:5;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(6px);
+    border-radius:16px;
+    padding:10px 16px;
+    font-size:.9rem;
+    color:#7a2410;
+    text-decoration:none;
+    font-weight:500;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 6px 20px rgba(120,50,20,0.15);
+    transition:transform .2s ease;
+  }
+  .back:hover{ transform:translateX(-3px); }
+
+  .stage{
+    position:relative;
+    width:100%;
+    height:100%;
+    z-index:1;
+  }
+
+  .bubble{
+    position:absolute;
+    bottom:-140px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:8px;
+    cursor:pointer;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255,255,255,0.95), rgba(255,255,255,0.15) 40%),
+      linear-gradient(160deg, rgba(255,200,150,0.55), rgba(255,240,220,0.25));
+    border:1px solid rgba(255,255,255,0.7);
+    box-shadow:
+      inset 0 0 20px rgba(255,255,255,0.6),
+      0 8px 24px rgba(150,60,20,0.2);
+    font-family:'Baloo 2', cursive;
+    font-weight:600;
+    color:#7a2410;
+    user-select:none;
+    animation-name:rise, sway;
+    animation-timing-function:linear, ease-in-out;
+    animation-iteration-count:1, infinite;
+  }
+
+  @keyframes rise{ to{ transform:translateY(-115vh); } }
+  @keyframes sway{
+    0%,100%{ margin-left:0; }
+    50%{ margin-left:30px; }
+  }
+
+  .bubble.pop{ animation:none !important; pointer-events:none; }
+  .pop-anim{ animation:popOut .45s ease forwards !important; }
+  @keyframes popOut{
+    0%{ transform:scale(1); opacity:1; filter:blur(0); }
+    60%{ transform:scale(1.35); opacity:.6; }
+    100%{ transform:scale(1.8); opacity:0; filter:blur(2px); }
+  }
+
+  .msg-reveal{
+    position:fixed;
+    z-index:9999;
+    transform:translate(-50%, -50%);
+    font-family:'Baloo 2', cursive;
+    font-weight:700;
+    color:#fff6e0;
+    text-shadow:
+      0 1px 3px rgba(90,20,10,0.9),
+      0 0 14px rgba(122,31,13,0.6);
+    white-space:nowrap;
+    pointer-events:none;
+    font-size:1.25rem;
+    animation:revealMsg 1.4s ease forwards;
+  }
+  @keyframes revealMsg{
+    0%{ opacity:0; transform:translate(-50%, -50%) scale(.7); }
+    18%{ opacity:1; transform:translate(-50%, -50%) scale(1.08); }
+    30%{ transform:translate(-50%, -50%) scale(1); }
+    75%{ opacity:1; transform:translate(-50%, -60%) scale(1); }
+    100%{ opacity:0; transform:translate(-50%, -85%) scale(1); }
+  }
+
+  .spark{
+    position:fixed;
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--pink);
+    pointer-events:none;
+    z-index:6;
+    animation:sparkOut .5s ease forwards;
+  }
+  @keyframes sparkOut{
+    to{ transform:translate(var(--dx), var(--dy)) scale(0); opacity:0; }
+  }
+
+  .juego-footer{
+    position:absolute;
+    bottom:14px;
+    left:0; right:0;
+    text-align:center;
+    z-index:2;
+    font-size:.8rem;
+    color:#8a4a2a;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .star, .moon, .eyebrow, h1, p.msg, .firma, .btn{ animation:none !important; opacity:1 !important; }
+    .bubble{ animation-duration: 14s !important; }
+  }
+
+  /* ---------- AJUSTES MÓVIL ---------- */
+  @media (max-width: 600px){
+    #view-mensaje{
+      padding:8vh 6vw 5vh;
+      align-items:flex-start;
+    }
+    .card{
+      padding-top:6vh;
+    }
+    .moon{
+      width:64px; height:64px;
+      top:6%; right:7%;
+    }
+    .eyebrow{
+      font-size:.68rem;
+      letter-spacing:.28em;
+    }
+    h1{
+      font-size:clamp(2.6rem, 12vw, 3.6rem);
+      margin-bottom:20px;
+    }
+    p.msg{
+      font-size:1rem;
+      line-height:1.7;
+      margin-bottom:16px;
+    }
+    .firma{
+      font-size:1.4rem;
+      margin-top:26px;
+    }
+    .btn{
+      width:100%;
+      justify-content:center;
+      padding:15px 24px;
+      margin-top:34px;
+      font-size:.95rem;
+    }
+
+    /* ---- vista juego ---- */
+    .back, .hud{
+      top:12px;
+      padding:8px 12px;
+      font-size:.82rem;
+      border-radius:12px;
+    }
+    .back{ left:12px; }
+    .hud{ right:12px; }
+    .juego-header{
+      padding:66px 14px 4px;
+    }
+    .juego-header h2{
+      font-size:clamp(1.25rem, 6vw, 1.7rem);
+      line-height:1.25;
+    }
+    .juego-header p{
+      font-size:.85rem;
+    }
+    .juego-footer{
+      font-size:.72rem;
+      bottom:10px;
+      padding:0 10px;
+    }
+    .msg-reveal{
+      font-size:1.05rem;
+      max-width:80vw;
+      white-space:normal;
+      text-align:center;
+    }
+  }
+
+  @media (max-width: 380px){
+    h1{ font-size:clamp(2.2rem, 13vw, 3rem); }
+    p.msg{ font-size:.94rem; }
+    .juego-header h2{ font-size:1.15rem; }
+  }
+
+  /* Asegura buen área táctil para reventar burbujas */
+  .bubble{ touch-action:manipulation; }
+</style>
+</head>
+<body>
+
+<!-- ================= VISTA 1: MENSAJE ================= -->
+<section id="view-mensaje" class="view">
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+
+  <main class="card">
+    <span class="eyebrow">Tu último Simulacro</span>
+    <h1>Para RODRIGAA</h1>
+
+    <p class="msg">
+      Sé lo mucho que te has esforzado para llegar a este momento, y quiero que sepas
+      que estoy increíblemente orgulloso de ti, pase lo que pase el domingo.
+    </p>
+    <p class="msg">
+      Eres una de las personas más criticas e inteligente que conozco. Cada noche que
+      estudiaste, cada duda que resolviste, todo eso ya vive en ti, y sé que dara frutos todo este esfuerzo.
+    </p>
+    <p class="msg">
+      Respira. Confía en tu preparación y dejate fluir asi como lo hiciste con los miles de simulacros.
+    </p>
+
+    <p class="firma">Te quiero un monton y sé que vas a brillar</p>
+
+    <button class="btn" id="btn-ir-juego" type="button">
+     Pa que te distraigas
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </main>
+</section>
+
+<!-- ================= VISTA 2: JUEGO ================= -->
+<section id="view-juego" class="view hidden">
+  <div class="sun"></div>
+  <div id="clouds"></div>
+
+  <button class="back" id="btn-volver" type="button">← Volver</button>
+  <div class="hud">❤️ <span id="score">0</span> burbujas</div>
+
+  <div class="juego-header">
+    <h2>Revienta Burbujas, Respira, Sonríe</h2>
+    
+  </div>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="juego-footer">Hecho con cariño para tú</div>
+</section>
+
+<script>
+  /* ---- estrellas vista 1 ---- */
+  const starsContainer = document.getElementById('stars');
+  for(let i=0;i<90;i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = Math.random()*100 + 'vh';
+    s.style.animationDelay = (Math.random()*3.5) + 's';
+    s.style.animationDuration = (2.5 + Math.random()*3) + 's';
+    starsContainer.appendChild(s);
+  }
+
+  /* ---- nubes decorativas vista 2 ---- */
+  const cloudsContainer = document.getElementById('clouds');
+  function makeCloud(top, left, scale){
+    const c = document.createElement('div');
+    c.style.position = 'absolute';
+    c.style.top = top; c.style.left = left;
+    c.style.width = (140*scale)+'px';
+    c.style.height = (50*scale)+'px';
+    c.style.opacity = '0.8';
+    c.style.zIndex = '0';
+    c.innerHTML = `<div class="cloud" style="width:${60*scale}px;height:${60*scale}px;left:0;top:10px;"></div>
+      <div class="cloud" style="width:${80*scale}px;height:${80*scale}px;left:${40*scale}px;top:0;"></div>
+      <div class="cloud" style="width:${60*scale}px;height:${60*scale}px;left:${90*scale}px;top:12px;"></div>`;
+    cloudsContainer.appendChild(c);
+  }
+  makeCloud('8%','10%', 1);
+  makeCloud('15%','65%', 0.7);
+  makeCloud('4%','40%', 0.5);
+
+  /* ---- juego de burbujas ---- */
+  const words = [
+    "Tú puedes", "Te quiero", "Confía en ti", "Lo lograrás",
+    "Eres capaz", "Fuerza", "Vas a brillar", "Orgulloso de ti",
+    "Cree en ti", "Ánimo", "Eres increíble", "Todo saldrá bien",
+    "Respira", "Eres muy inteligente", "Vamos juntos", "Ya casi",
+    "Mereces esto"
+  ];
+
+  const stage = document.getElementById('stage');
+  const scoreEl = document.getElementById('score');
+  let score = 0;
+  let spawnTimer = null;
+
+  function randomBetween(a,b){ return a + Math.random()*(b-a); }
+
+  function spawnBubble(){
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+
+    const isSmall = window.innerWidth < 600;
+    const size = isSmall ? randomBetween(56, 92) : randomBetween(70, 130);
+    bubble.style.width = size + 'px';
+    bubble.style.height = size + 'px';
+    bubble.style.left = randomBetween(2, 90) + 'vw';
+    bubble.style.fontSize = (size/6.2) + 'px';
+
+    const duration = randomBetween(9, 15);
+    bubble.style.animationDuration = duration + 's, ' + randomBetween(2.5,4) + 's';
+
+    bubble.dataset.word = words[Math.floor(Math.random()*words.length)];
+
+    bubble.addEventListener('click', () => popBubble(bubble));
+    bubble.addEventListener('animationend', (e) => {
+      if(e.animationName === 'rise' && bubble.parentNode){
+        bubble.remove();
+      }
+    });
+
+    stage.appendChild(bubble);
+  }
+
+  function popBubble(bubble){
+    if(bubble.classList.contains('pop')) return;
+    bubble.classList.add('pop');
+    bubble.classList.add('pop-anim');
+
+    const rect = bubble.getBoundingClientRect();
+
+    const reveal = document.createElement('div');
+    reveal.className = 'msg-reveal';
+    reveal.textContent = bubble.dataset.word || '';
+    reveal.style.left = (rect.left + rect.width/2) + 'px';
+    reveal.style.top = (rect.top + rect.height/2) + 'px';
+    document.body.appendChild(reveal);
+    setTimeout(()=> reveal.remove(), 1400);
+
+    for(let i=0;i<10;i++){
+      const spark = document.createElement('div');
+      spark.className = 'spark';
+      spark.style.left = (rect.left + rect.width/2) + 'px';
+      spark.style.top = (rect.top + rect.height/2) + 'px';
+      const angle = Math.random()*Math.PI*2;
+      const dist = randomBetween(30, 70);
+      spark.style.setProperty('--dx', Math.cos(angle)*dist + 'px');
+      spark.style.setProperty('--dy', Math.sin(angle)*dist + 'px');
+      spark.style.background = Math.random() > 0.5 ? '#ff6b3d' : '#ffb347';
+      document.body.appendChild(spark);
+      setTimeout(()=> spark.remove(), 550);
+    }
+
+    score++;
+    scoreEl.textContent = score;
+
+    setTimeout(()=> bubble.remove(), 450);
+  }
+
+  /* ---- navegación entre vistas ---- */
+  const viewMensaje = document.getElementById('view-mensaje');
+  const viewJuego = document.getElementById('view-juego');
+
+  document.getElementById('btn-ir-juego').addEventListener('click', () => {
+    viewMensaje.classList.add('hidden');
+    viewJuego.classList.remove('hidden');
+    if(!spawnTimer){
+      spawnTimer = setInterval(spawnBubble, 900);
+      for(let i=0;i<4;i++) setTimeout(spawnBubble, i*300);
+    }
+  });
+
+  document.getElementById('btn-volver').addEventListener('click', () => {
+    viewJuego.classList.add('hidden');
+    viewMensaje.classList.remove('hidden');
+  });
+</script>
+
+</body>
+</html>
